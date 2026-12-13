@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#060911">
+<title>KINETIX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060911;--sf:#0f1626;--el:#172136;--bd:rgba(255,255,255,.08);--p:#38bdf8;--pd:#0284c7;--g:#fbbf24;--gd:#d97706;--tx:#f8fafc;--t2:#94a3b8;--t3:#64748b;--ok:#10b981}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+body{margin:0;background:var(--bg) radial-gradient(circle at 50% 0,rgba(14,165,233,.14),transparent 55%) no-repeat;color:var(--tx);font-family:Inter,system-ui,sans-serif;display:flex;justify-content:center;min-height:100vh}
+button{font-family:inherit;color:inherit}
+svg{display:block;flex-shrink:0}
+.app{width:100%;max-width:450px;padding:16px 16px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font:900 1.25rem Outfit,sans-serif;letter-spacing:1px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p),#2563eb);display:grid;place-items:center;box-shadow:0 6px 16px rgba(14,165,233,.35),inset 0 1px 1px rgba(255,255,255,.4);color:#fff}
+.acts{display:flex;gap:6px;align-items:center}
+.pill,.sel{height:34px;padding:0 9px;border-radius:11px;background:var(--sf);border:1px solid var(--bd);display:flex;align-items:center;gap:5px;font:700 .78rem Inter;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
+.pill:active{transform:translateY(3px);box-shadow:none}
+.sel{outline:none;padding:0 4px}.sel option{background:var(--sf)}
+.streak{color:#fb923c;border-color:rgba(251,146,60,.3);background:rgba(251,146,60,.08)}
+.badge{background:linear-gradient(180deg,var(--g),var(--gd));color:#1a1204;border:0;box-shadow:0 3px 0 #92400e,inset 0 1px 0 rgba(255,255,255,.45)}
+.badge:active{box-shadow:none}
+.search{position:relative;margin-bottom:16px;color:var(--t3)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.si{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:13px 14px 13px 42px;color:var(--tx);font:.9rem Inter;outline:none;user-select:text}
+.si:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.row{display:flex;justify-content:space-between;align-items:center}
+h2,h3{font-family:Outfit,sans-serif;margin:0}
+h3{font-size:1.05rem;font-weight:800}
+.week{display:flex;justify-content:space-between;margin:14px 0}
+.dc{width:38px;height:38px;border-radius:50%;background:var(--el);border:1px solid var(--bd);display:grid;place-items:center;font-weight:700;font-size:.8rem;color:var(--t2)}
+.dc.on{background:linear-gradient(135deg,var(--p),#2563eb);color:#fff;border-color:var(--p);box-shadow:0 4px 12px rgba(56,189,248,.4)}
+.dc.today{border-color:var(--p)}
+.coach{background:var(--el);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;font-size:.82rem;line-height:1.4;color:#e2e8f0}
+.av{width:40px;height:40px;border-radius:12px;background:#1e293b;display:grid;place-items:center;color:var(--p)}
+.hero{background:linear-gradient(135deg,#0284c7,#1d4ed8 60%,#1e1b4b);border-radius:22px;padding:22px 20px;margin-bottom:20px;box-shadow:0 16px 32px rgba(29,78,216,.35),inset 0 1px 1px rgba(255,255,255,.3)}
+.tag{display:inline-block;background:rgba(255,255,255,.18);font:800 .68rem Inter;letter-spacing:1px;padding:4px 10px;border-radius:8px}
+.hero h2{font-size:1.3rem;font-weight:900;margin:10px 0 0}
+.big{font:900 2.6rem Outfit;margin:6px 0 12px}.big small{font-size:1.05rem;font-weight:600;opacity:.75}
+.bar{background:rgba(0,0,0,.3);height:8px;border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;box-shadow:0 0 10px #fff;transition:width .4s}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font:800 1rem Outfit;display:flex;justify-content:center;align-items:center;gap:9px;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.w{background:#fff;color:#0f172a;box-shadow:0 8px 20px rgba(0,0,0,.25),0 4px 0 #cbd5e1}
+.b{background:linear-gradient(180deg,var(--p),var(--pd));color:#04111c;box-shadow:0 6px 18px rgba(56,189,248,.35),0 4px 0 #0369a1,inset 0 1px 1px rgba(255,255,255,.5)}
+.gd{background:linear-gradient(180deg,var(--g),var(--gd));color:#1a1204;box-shadow:0 6px 18px rgba(251,191,36,.3),0 4px 0 #92400e,inset 0 1px 1px rgba(255,255,255,.5)}
+.dk{background:var(--el);color:var(--tx);border:1px solid var(--bd);box-shadow:0 4px 0 #0a0f1c}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn:disabled{opacity:.4}
+.scroll{display:flex;gap:8px;overflow-x:auto;margin:12px 0;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;border:1px solid var(--bd);background:var(--sf);border-radius:20px;padding:9px 16px;font:700 .82rem Inter;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,var(--p),var(--pd));color:#04111c;border-color:var(--p)}
+.tabs{display:flex;background:var(--sf);border-radius:14px;padding:4px;margin-bottom:14px;border:1px solid var(--bd)}
+.tabs button{flex:1;border:0;background:none;padding:10px 2px;border-radius:10px;font:700 .78rem Inter;color:var(--t2)}
+.tabs button.on{background:var(--el);color:var(--p);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.rc{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;transition:transform .1s}
+.rc:active{transform:scale(.98)}
+.ri{width:52px;height:52px;border-radius:14px;background:var(--el);display:grid;place-items:center;color:var(--p)}
+.rm{flex:1}.rm b{font:800 .95rem Outfit}.rm div{display:flex;gap:12px;color:var(--t2);font-size:.76rem;margin-top:4px}
+.go{width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,var(--p),var(--pd));color:#04111c;display:grid;place-items:center;box-shadow:0 3px 0 #0369a1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{background:var(--el);border-radius:16px;padding:16px}.st b{font:900 1.7rem Outfit;display:block}.st span{color:var(--t2);font-size:.76rem}
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:420px;height:64px;background:rgba(15,22,38,.94);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:22px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:5}
+.nb{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--t3);font:700 .68rem Inter;width:30%;position:relative}
+.nb.on{color:var(--p)}
+.nb.mid{transform:translateY(-20px);color:#04111c}
+.nb.mid i{width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,var(--p),var(--pd));display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg),0 8px 24px rgba(56,189,248,.55),0 4px 0 #0369a1;transition:transform .1s}
+.nb.mid i:active{transform:translateY(4px)}
+.nb.mid span{color:var(--p)}
+.pt{position:absolute;top:-6px;right:12px;background:linear-gradient(180deg,var(--g),var(--gd));color:#1a1204;font:900 .55rem Inter;padding:2px 5px;border-radius:6px}
+.pro-card{border-color:rgba(251,191,36,.35);background:linear-gradient(160deg,#1a1608,var(--sf) 60%)}
+.pro-card .cr{color:var(--g);margin-bottom:8px}
+.price{font:900 2rem Outfit;color:var(--g);margin:6px 0 12px}
+.ul{list-style:none;padding:0;margin:0 0 18px}.ul li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:.88rem;color:#e2e8f0}.ul svg{color:var(--g)}
+.ci{display:flex;gap:8px;margin-top:10px}.ci .si{padding:12px 14px}
+.msg{font-size:.8rem;margin-top:8px;min-height:1em}
+.pl{position:fixed;inset:0;background:var(--bg) radial-gradient(circle at 50% 30%,rgba(14,165,233,.2),transparent 60%);z-index:20;display:none;flex-direction:column;align-items:center;padding:18px;max-width:450px;margin:auto}
+.pl.on{display:flex}
+.segs{display:flex;gap:4px;width:100%;margin:14px 0}.segs i{flex:1;height:5px;border-radius:5px;background:var(--el)}.segs i.d{background:var(--p)}
+.pic{width:150px;height:150px;border-radius:40px;background:var(--sf);border:1px solid var(--border,var(--bd));display:grid;place-items:center;color:var(--p);margin:16px 0;box-shadow:0 0 50px rgba(56,189,248,.25)}
+.clock{font:900 6.5rem/1 Outfit;font-variant-numeric:tabular-nums;margin:8px 0}
+.clock.warn{color:var(--g)}
+.pb{display:flex;gap:12px;width:100%;margin-top:auto;padding-bottom:6px}
+.pb .btn{flex:1}
+.x{align-self:flex-end}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><div class="logo" id="logo"></div>KINETIX</div>
+    <div class="acts" id="acts"></div>
+  </div>
+  <main id="view"></main>
+</div>
+<nav class="nav" id="nav"></nav>
+<div class="pl" id="pl"></div>
+
+<script>
+const SUB_URL = "https://example.com/kinetix-pro"; // Enlace externo editable / Editable external link
+const LANGS = ["es", "en", "pt", "fr"];
+const T = {
+  search:["Buscar rutinas","Search routines","Buscar rotinas","Rechercher une routine"],
+  goal:["Objetivo semanal","Weekly goal","Meta semanal","Objectif de la semaine"],
+  coach0:["Hoy aún no entrenas. Empieza con una rutina corta y mantén tu racha.","You haven't trained today. Start a short routine and keep your streak.","Você ainda não treinou hoje. Comece uma rotina curta e mantenha a sequência.","Pas encore d'entraînement aujourd'hui. Lance une routine courte et garde ta série."],
+  coach1:["¡Entrenamiento de hoy completado! Descansa y vuelve mañana.","Today's workout is done! Rest up and come back tomorrow.","Treino de hoje concluído! Descanse e volte amanhã.","Séance du jour terminée ! Repose-toi et reviens demain."],
+  feat:["PLAN DESTACADO","FEATURED PLAN","PLANO EM DESTAQUE","PLAN VEDETTE"],
+  ctitle:["DEFINICIÓN DE TODO EL CUERPO","FULL BODY DEFINITION","DEFINIÇÃO DO CORPO TODO","DÉFINITION DU CORPS ENTIER"],
+  day:["DÍA","DAY","DIA","JOUR"],
+  startd:["EMPEZAR DÍA","START DAY","COMEÇAR DIA","COMMENCER LE JOUR"],
+  cdone:["DESAFÍO COMPLETADO","CHALLENGE COMPLETE","DESAFIO CONCLUÍDO","DÉFI TERMINÉ"],
+  focus:["Centrado en el cuerpo","Body focus","Foco no corpo","Ciblage musculaire"],
+  all:["Todos","All","Todos","Tous"],
+  abs:["Abdominales","Abs","Abdominais","Abdos"],
+  chest:["Pecho","Chest","Peito","Pectoraux"],
+  arms:["Brazos","Arms","Braços","Bras"],
+  legs:["Piernas","Legs","Pernas","Jambes"],
+  l0:["Principiante","Beginner","Iniciante","Débutant"],
+  l1:["Intermedio","Intermediate","Intermediário","Intermédiaire"],
+  l2:["Avanzado","Advanced","Avançado","Avancé"],
+  none:["Sin resultados","No results","Sem resultados","Aucun résultat"],
+  profile:["Perfil","Profile","Perfil","Profil"],
+  home:["Principal","Home","Principal","Accueil"],
+  custom:["Personalizado","Custom","Personalizado","Perso"],
+  free:["Plan gratis","Free plan","Plano grátis","Plan gratuit"],
+  pro:["Miembro PRO","PRO member","Membro PRO","Membre PRO"],
+  sw:["Entrenamientos","Workouts","Treinos","Séances"],
+  sc:["Calorías quemadas","Calories burned","Calorias queimadas","Calories brûlées"],
+  sm:["Minutos activos","Active minutes","Minutos ativos","Minutes actives"],
+  sch:["Desafío 28 días","28-day challenge","Desafio de 28 dias","Défi 28 jours"],
+  reset:["Reiniciar progreso","Reset progress","Reiniciar progresso","Réinitialiser"],
+  resetc:["Toca otra vez para confirmar","Tap again to confirm","Toque de novo para confirmar","Touche encore pour confirmer"],
+  pause:["Pausar","Pause","Pausar","Pause"],
+  resume:["Reanudar","Resume","Retomar","Reprendre"],
+  next:["Siguiente","Next","Próximo","Suivant"],
+  ex:["Ejercicio","Exercise","Exercício","Exercice"],
+  done:["¡Rutina completada!","Routine complete!","Rotina concluída!","Routine terminée !"],
+  close:["Cerrar","Close","Fechar","Fermer"],
+  price:["$3.99 USD / mes","$3.99 USD / month","$3.99 USD / mês","$3.99 USD / mois"],
+  b1:["Rutinas personalizadas ilimitadas","Unlimited custom routines","Rotinas personalizadas ilimitadas","Routines personnalisées illimitées"],
+  b2:["Combina varios grupos musculares","Combine several muscle groups","Combine vários grupos musculares","Combine plusieurs groupes musculaires"],
+  b3:["Sin anuncios","No ads","Sem anúncios","Sans publicité"],
+  b4:["Rutinas nuevas cada mes","New routines every month","Novas rotinas todo mês","Nouvelles routines chaque mois"],
+  sub:["SUSCRIBIRME A PRO","SUBSCRIBE TO PRO","ASSINAR O PRO","S'ABONNER À PRO"],
+  code:["Código de activación","Activation code","Código de ativação","Code d'activation"],
+  act:["Activar","Activate","Ativar","Activer"],
+  bad:["Código no válido","Invalid code","Código inválido","Code invalide"],
+  ok:["PRO activado","PRO activated","PRO ativado","PRO activé"],
+  build:["Crea tu rutina","Build your routine","Crie sua rotina","Crée ta routine"],
+  pick:["Elige uno o más grupos musculares","Pick one or more muscle groups","Escolha um ou mais grupos musculares","Choisis un ou plusieurs groupes"],
+  launch:["LANZAR RUTINA","START ROUTINE","INICIAR ROTINA","LANCER LA ROUTINE"],
+  dl:["LMXJVSD","MTWTFSS","STQQSSD","LMMJVSD"]
+};
+const EXL = [
+  ["crunch","abs",["Abdominales cortos","Crunches","Abdominais curtos","Crunchs"]],
+  ["plank","abs",["Plancha","Plank","Prancha","Gainage"]],
+  ["legraise","abs",["Elevación de piernas","Leg raises","Elevação de pernas","Relevés de jambes"]],
+  ["bicycle","abs",["Bicicleta","Bicycle crunch","Bicicleta","Vélo abdominal"]],
+  ["pushup","chest",["Flexiones","Push-ups","Flexões","Pompes"]],
+  ["wide","chest",["Flexiones abiertas","Wide push-ups","Flexões abertas","Pompes larges"]],
+  ["diamond","chest",["Flexiones diamante","Diamond push-ups","Flexões diamante","Pompes diamant"]],
+  ["incline","chest",["Flexiones inclinadas","Incline push-ups","Flexões inclinadas","Pompes inclinées"]],
+  ["dips","arms",["Fondos de tríceps","Tricep dips","Mergulho de tríceps","Dips triceps"]],
+  ["circles","arms",["Círculos de brazos","Arm circles","Círculos de braços","Cercles de bras"]],
+  ["taps","arms",["Plancha con toques","Plank shoulder taps","Prancha com toques","Gainage épaules"]],
+  ["pike","arms",["Flexión pica","Pike push-ups","Flexão pike","Pompes pike"]],
+  ["squat","legs",["Sentadillas","Squats","Agachamentos","Squats"]],
+  ["lunge","legs",["Zancadas","Lunges","Afundos","Fentes"]],
+  ["jump","legs",["Sentadilla con salto","Jump squats","Agachamento com salto","Squats sautés"]],
+  ["calf","legs",["Elevación de talones","Calf raises","Elevação de panturrilha","Montées sur pointes"]]
+];
+const EX = {}; EXL.forEach(e => EX[e[0]] = {g:e[1], n:e[2]});
+const GR = ["abs","chest","arms","legs"];
+
+/* ---------- Iconos SVG ---------- */
+const FILLED = ["bolt","flame","crown","play","next"];
+const I = {
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  flame:'<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  mute:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
+  sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="15" cy="6" r="2" fill="#0f1626"/><circle cx="8" cy="12" r="2" fill="#0f1626"/><circle cx="16" cy="18" r="2" fill="#0f1626"/>',
+  arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  check:'<path d="M5 12l5 5 10-10"/>',
+  pause:'<path d="M8 5v14M16 5v14"/>',
+  play:'<path d="M7 4l13 8-13 8z"/>',
+  next:'<path d="M5 5l10 7-10 7zM19 5v14"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  abs:'<rect x="7" y="3" width="10" height="18" rx="4"/><path d="M7 9h10M7 15h10M12 3v18"/>',
+  chest:'<path d="M3 8c3-3 6-3 9 0 3-3 6-3 9 0v4c-3 4-6 4-9 1-3 3-6 3-9-1z"/>',
+  arms:'<path d="M2 9v6M5 7v10M5 12h14M19 7v10M22 9v6"/>',
+  legs:'<path d="M9 3c0 5-1 9-3 12l-1 6M15 3c0 5 1 9 3 12l1 6M9 3h6"/>'
+};
+const ic = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${FILLED.includes(n) ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+/* ---------- Estado ---------- */
+const def = {lang:"es", snd:true, pro:false, w:0, kcal:0, min:0, ch:0, days:[], last:"", streak:0};
+let S = Object.assign({}, def);
+try { Object.assign(S, JSON.parse(localStorage.getItem("kntx") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("kntx", JSON.stringify(S)); } catch (e) {} };
+const L = () => Math.max(0, LANGS.indexOf(S.lang));
+const t = k => T[k][L()];
+const nm = id => EX[id].n[L()];
+let V = "home", Q = "", FG = "all", LV = 0, SEL = [], resetArm = false;
+
+const dkey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const today = () => dkey(new Date());
+const yest = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dkey(d); };
+const streakNow = () => (S.last === today() || S.last === yest()) ? S.streak : 0;
+
+/* ---------- Sonido (Web Audio) ---------- */
+let AC;
+function beep(f, d = .15, at = 0, type = "sine") {
+  if (!S.snd) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), s = AC.currentTime + at;
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(.0001, s);
+    g.gain.exponentialRampToValueAtTime(.3, s + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, s + d);
+    o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + d + .02);
+  } catch (e) {}
+}
+const victory = () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => beep(f, .22, i * .16, "triangle"));
+
+/* ---------- Rutinas ---------- */
+const SEC = [20, 30, 40], NEX = [3, 4, 4];
+const kc = sec => Math.round(sec / 60 * 9);
+function routine(g, l) {
+  const ids = EXL.filter(e => e[1] === g).slice(0, NEX[l]).map(e => e[0]);
+  return {ids, sec: SEC[l], total: ids.length * SEC[l]};
+}
+function chPlan(day) {
+  const ids = []; for (let i = 0; i < 6; i++) ids.push(EXL[(day * 5 + i * 3) % 16][0]);
+  return {ids, sec: 30, total: 180};
+}
+
+/* ---------- Render ---------- */
+function renderTop() {
+  $("#logo").innerHTML = ic("bolt", 22);
+  $("#acts").innerHTML =
+    `<div class="pill streak">${ic("flame", 16)}${streakNow()}</div>` +
+    `<button class="pill" data-a="snd" aria-label="sound">${ic(S.snd ? "spk" : "mute", 17)}</button>` +
+    `<select class="sel" id="lang">${LANGS.map(l => `<option value="${l}" ${l === S.lang ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select>` +
+    `<button class="pill badge" data-a="go" data-v="custom">${ic("crown", 15)}PRO</button>`;
+}
+function renderNav() {
+  const b = (v, n, lab, cls = "") => `<button class="nb ${cls} ${V === v ? "on" : ""}" data-a="go" data-v="${v}">${cls === "mid" ? `<i>${ic(n, 28)}</i>` : ic(n, 24)}<span>${lab}</span></button>`;
+  $("#nav").innerHTML = b("profile", "user", t("profile")) + b("home", "home", t("home"), "mid") +
+    `<div style="width:30%;display:flex;justify-content:center;position:relative">${b("custom", "sliders", t("custom"))}<span class="pt">PRO</span></div>`;
+}
+function weekHTML() {
+  const d = new Date(), dow = (d.getDay() + 6) % 7, out = [];
+  for (let i = 0; i < 7; i++) {
+    const x = new Date(d); x.setDate(d.getDate() - dow + i);
+    const on = S.days.includes(dkey(x));
+    out.push(`<div class="dc ${on ? "on" : ""} ${i === dow ? "today" : ""}">${on ? ic("check", 18) : t("dl")[i]}</div>`);
+  }
+  return out.join("");
+}
+function listHTML() {
+  const q = Q.trim().toLowerCase(); let h = "";
+  GR.forEach(g => {
+    if (FG !== "all" && FG !== g) return;
+    const r = routine(g, LV), name = t(g) + " · " + t("l" + LV);
+    const hay = (name + " " + r.ids.map(nm).join(" ")).toLowerCase();
+    if (q && !hay.includes(q)) return;
+    h += `<div class="rc" data-a="rt" data-g="${g}"><div class="ri">${ic(g, 26)}</div><div class="rm"><b>${name}</b><div><span>${Math.max(1, Math.round(r.total / 60))} min</span><span>${kc(r.total)} kcal</span></div></div><div class="go">${ic("play", 16)}</div></div>`;
+  });
+  return h || `<p style="color:var(--t2);text-align:center">${t("none")}</p>`;
+}
+function renderHome() {
+  const day = Math.min(S.ch + 1, 28), fin = S.ch >= 28, did = S.days.includes(today());
+  $("#view").innerHTML = `
+  <div class="search">${ic("search", 18)}<input class="si" id="q" placeholder="${t("search")}" value="${Q.replace(/"/g, "&quot;")}"></div>
+  <div class="card"><div class="row"><h3>${t("goal")}</h3><b style="color:var(--p)">${S.days.filter(k => { const x = new Date(k + "T00:00"), n = new Date(); n.setHours(0, 0, 0, 0); const dw = (n.getDay() + 6) % 7; return (n - x) / 864e5 <= dw && x <= n; }).length}/7</b></div>
+    <div class="week">${weekHTML()}</div>
+    <div class="coach"><div class="av">${ic(did ? "check" : "bolt", 22)}</div><div>${t(did ? "coach1" : "coach0")}</div></div></div>
+  <div class="hero"><span class="tag">${t("feat")}</span><h2>${t("ctitle")}</h2>
+    <div class="big">${t("day")} ${day} <small>/ 28</small></div>
+    <div class="bar"><i style="width:${Math.max(4, S.ch / 28 * 100)}%"></i></div>
+    <button class="btn w" data-a="ch">${fin ? t("cdone") : t("startd") + " " + day}${ic("arrow", 20)}</button></div>
+  <h3>${t("focus")}</h3>
+  <div class="scroll">${["all", ...GR].map(g => `<button class="chip ${FG === g ? "on" : ""}" data-a="fg" data-g="${g}">${t(g)}</button>`).join("")}</div>
+  <div class="tabs">${[0, 1, 2].map(l => `<button class="${LV === l ? "on" : ""}" data-a="lv" data-l="${l}">${t("l" + l)}</button>`).join("")}</div>
+  <div id="list">${listHTML()}</div>`;
+}
+function renderProfile() {
+  $("#view").innerHTML = `
+  <div class="card" style="text-align:center"><div class="av" style="width:84px;height:84px;border-radius:50%;margin:0 auto 12px;color:${S.pro ? "var(--g)" : "var(--p)"}">${ic("user", 44)}</div>
+    <h3>${S.pro ? t("pro") : t("free")}</h3></div>
+  <div class="grid">
+    <div class="st"><b>${S.w}</b><span>${t("sw")}</span></div>
+    <div class="st"><b>${S.kcal}</b><span>${t("sc")}</span></div>
+    <div class="st"><b>${S.min}</b><span>${t("sm")}</span></div>
+    <div class="st"><b>${S.ch}/28</b><span>${t("sch")}</span></div></div>
+  <div class="bar" style="margin:16px 0;background:var(--el)"><i style="width:${S.ch / 28 * 100}%;background:var(--p);box-shadow:none"></i></div>
+  <button class="btn dk" data-a="reset">${resetArm ? t("resetc") : t("reset")}</button>`;
+}
+function renderCustom() {
+  if (!S.pro) {
+    $("#view").innerHTML = `
+    <div class="card pro-card"><div class="cr">${ic("crown", 38)}</div><h2 style="font-weight:900;font-size:1.5rem">KINETIX PRO</h2>
+      <div class="price">${t("price")}</div>
+      <ul class="ul">${["b1", "b2", "b3", "b4"].map(k => `<li>${ic("check", 18)}${t(k)}</li>`).join("")}</ul>
+      <button class="btn gd" data-a="sub">${t("sub")}</button>
+      <div style="margin-top:20px;color:var(--t2);font-size:.82rem">${t("code")}</div>
+      <div class="ci"><input class="si" id="cd" placeholder="KNTX-" autocapitalize="characters"><button class="btn dk" style="width:auto;padding:0 18px" data-a="code">${t("act")}</button></div>
+      <div class="msg" id="msg"></div></div>`;
+  } else {
+    $("#view").innerHTML = `
+    <div class="card"><h3 style="font-size:1.3rem">${t("build")}</h3><p style="color:var(--t2);font-size:.85rem;margin:6px 0 4px">${t("pick")}</p>
+      <div class="scroll" style="flex-wrap:wrap;overflow:visible">${GR.map(g => `<button class="chip ${SEL.includes(g) ? "on" : ""}" data-a="sel" data-g="${g}" style="display:flex;gap:7px;align-items:center">${ic(g, 18)}${t(g)}</button>`).join("")}</div>
+      <button class="btn gd" style="margin-top:8px" ${SEL.length ? "" : "disabled"} data-a="cr">${t("launch")}${ic("arrow", 20)}</button></div>`;
+  }
+}
+function render() {
+  document.documentElement.lang = S.lang;
+  renderTop(); renderNav();
+  ({home: renderHome, profile: renderProfile, custom: renderCustom})[V]();
+}
+
+/* ---------- Reproductor ---------- */
+let P = null;
+function play(plan, challenge) {
+  P = {ids: plan.ids, sec: plan.sec, i: 0, left: plan.sec, paused: false, fin: false, challenge, total: plan.total, day: S.ch + 1};
+  $("#pl").classList.add("on"); beep(880, .25);
+  drawP(); P.t = setInterval(tick, 1000);
+}
+function tick() {
+  if (!P || P.paused || P.fin) return;
+  P.left--;
+  if (P.left > 0 && P.left <= 3) beep(660, .12);
+  if (P.left <= 0) return nextEx();
+  drawP();
+}
+function nextEx() {
+  if (P.i < P.ids.length - 1) { P.i++; P.left = P.sec; beep(1040, .3); drawP(); }
+  else finish();
+}
+function finish() {
+  clearInterval(P.t); P.fin = true; victory();
+  const td = today();
+  if (S.last !== td) { S.streak = S.last === yest() ? S.streak + 1 : 1; S.last = td; }
+  if (!S.days.includes(td)) S.days.push(td);
+  S.w++; S.kcal += kc(P.total); S.min += Math.max(1, Math.round(P.total / 60));
+  if (P.challenge && P.day === S.ch + 1 && S.ch < 28) S.ch++;
+  save(); drawP(); renderTop();
+}
+function drawP() {
+  const p = P, id = p.ids[p.i], pl = $("#pl");
+  if (p.fin) {
+    pl.innerHTML = `<div style="margin:auto;text-align:center"><div class="pic" style="color:var(--ok);margin:0 auto 20px">${ic("check", 80)}</div>
+      <h2 style="font-size:1.8rem;font-weight:900">${t("done")}</h2>
+      <p style="color:var(--t2)">${kc(p.total)} kcal &nbsp; ${Math.max(1, Math.round(p.total / 60))} min</p></div>
+      <div class="pb"><button class="btn b" data-a="end">${t("close")}</button></div>`;
+    return;
+  }
+  const mm = String(Math.floor(p.left / 60)).padStart(2, "0"), ss = String(p.left % 60).padStart(2, "0");
+  pl.innerHTML = `<button class="pill x" data-a="end" aria-label="close">${ic("close", 18)}</button>
+    <div class="segs">${p.ids.map((_, k) => `<i class="${k < p.i ? "d" : ""}" ${k === p.i ? `style="background:linear-gradient(90deg,var(--p) ${(1 - p.left / p.sec) * 100}%,var(--el) 0)"` : ""}></i>`).join("")}</div>
+    <div style="color:var(--t2);font-size:.85rem">${t("ex")} ${p.i + 1}/${p.ids.length}</div>
+    <div class="pic">${ic(EX[id].g, 84)}</div>
+    <h2 style="font-size:1.6rem;font-weight:900;text-align:center">${nm(id)}</h2>
+    <div class="clock ${p.left <= 3 ? "warn" : ""}">${mm}:${ss}</div>
+    <div class="pb"><button class="btn dk" data-a="pz">${ic(p.paused ? "play" : "pause", 20)}${t(p.paused ? "resume" : "pause")}</button>
+    <button class="btn b" data-a="nx">${t("next")}${ic("next", 18)}</button></div>`;
+}
+function endP() { if (P) clearInterval(P.t); P = null; $("#pl").classList.remove("on"); render(); }
+
+/* ---------- Eventos ---------- */
+function $(s) { return document.querySelector(s); }
+const A = {
+  go: d => { V = d.v; resetArm = false; render(); window.scrollTo(0, 0); },
+  snd: () => { S.snd = !S.snd; save(); renderTop(); },
+  fg: d => { FG = d.g; renderHome(); },
+  lv: d => { LV = +d.l; renderHome(); },
+  rt: d => { const l = LV, r = routine(d.g, l); play(r, false); },
+  ch: () => play(chPlan(Math.min(S.ch + 1, 28)), true),
+  reset: () => {
+    if (!resetArm) { resetArm = true; renderProfile(); return; }
+    const keep = {lang: S.lang, snd: S.snd, pro: S.pro};
+    S = Object.assign({}, def, keep); resetArm = false; save(); render();
+  },
+  sub: () => window.open(SUB_URL, "_blank", "noopener"),
+  code: () => {
+    const v = $("#cd").value.trim().toUpperCase(), m = $("#msg");
+    if (/^KNTX-.{2,}$/.test(v)) { S.pro = true; save(); m.style.color = "var(--ok)"; m.textContent = t("ok"); setTimeout(render, 700); }
+    else { m.style.color = "#ef4444"; m.textContent = t("bad"); }
+  },
+  sel: d => { SEL = SEL.includes(d.g) ? SEL.filter(x => x !== d.g) : [...SEL, d.g]; renderCustom(); },
+  cr: () => {
+    const ids = []; SEL.forEach(g => EXL.filter(e => e[1] === g).slice(0, 2).forEach(e => ids.push(e[0])));
+    play({ids, sec: 30, total: ids.length * 30}, false);
+  },
+  pz: () => { P.paused = !P.paused; drawP(); },
+  nx: () => nextEx(),
+  end: () => endP()
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (b && A[b.dataset.a]) A[b.dataset.a](b.dataset);
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "q") { Q = e.target.value; $("#list").innerHTML = listHTML(); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "lang") { S.lang = e.target.value; save(); render(); if (P) drawP(); }
+});
+render();
+</script>
+</body>
+</html>
